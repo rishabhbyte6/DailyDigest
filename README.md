@@ -141,6 +141,20 @@ Make sure MongoDB is accessible and the required API credentials are configured 
 - Dark mode and accessibility improvements.
 - Deployment and cloud hosting.
 
+## Application Screenshots
+
+### Homepage
+![DailyDigest Homepage](screenshots/01-homepage.png)
+
+### AI-Powered Article Summary
+![AI Summary](screenshots/02-ai-summary.png)
+
+### Saved Articles
+![Saved Articles](screenshots/03-bookmarks.png)
+
+### Reading History
+![Reading History](screenshots/04-reading-history.png)
+
 ## Author
 
 **Rishabh Vishwakarma**
