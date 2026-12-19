@@ -23,3 +23,6 @@ desktop.ini
 # IDE settings
 .vscode/*
 !.vscode/extensions.json
+
+# Local development tools
+.code0/
