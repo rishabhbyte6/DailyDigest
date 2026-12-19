@@ -1,81 +1,152 @@
-# DailyDigest – AI-Powered News Aggregator and Summarizer
+# DailyDigest – AI-Powered News Aggregation Platform
 
-## Project Description
-DailyDigest is an AI-powered news aggregation application designed to provide users with national and international news along with AI-generated summaries.
+DailyDigest is a full-stack, AI-powered news aggregation application that brings national and international news together in one place. It allows users to explore news across multiple categories, search for articles, generate AI-powered summaries, bookmark articles, and maintain their reading history.
 
-**Project Status:** Initial Development
+The platform aims to make news consumption easier, faster, and more informative through artificial intelligence.
 
-## Planned Features
-- National and international news aggregation.
-- News categorization.
-- AI-powered article summarization.
-- User-friendly news dashboard.
-- Article source links.
+## Key Features
 
-## Technologies
-- Frontend: React.js, Vite
-- Backend: Node.js, Express.js
-- Database: MongoDB
-- AI Integration: Google Gemini API
-- News API: Currents API
-- Version Control: Git and GitHub
-- AI Development Tool: Code0
+- **News Aggregation:** Access national and international news from multiple categories.
+- **Category-Based Browsing:** Explore Technology, Business, Sports, Science, Entertainment, Health, Politics, and General news.
+- **News Search:** Search for articles based on keywords.
+- **AI-Powered Summarization:** Generate concise article summaries using Google Gemini.
+- **Google Authentication:** Sign in using a Google account.
+- **User Sessions:** Maintain authenticated user sessions.
+- **Bookmarks:** Save articles and manage bookmarked content.
+- **Reading History:** Track previously opened articles, remove individual entries, or clear history.
+- **Navigation:** Navigate between application views using browser back and forward controls.
 
-## Application Architecture
-The application will use a frontend-backend architecture.
+## Technology Stack
 
-React frontend → Express backend → News API / Gemini API → MongoDB
+| Component | Technology |
+|---|---|
+| Frontend | React.js, Vite, JavaScript |
+| Styling | CSS |
+| Backend | Node.js, Express.js |
+| Database | MongoDB |
+| Authentication | Google Sign-In, JWT |
+| AI Integration | Google Gemini API |
+| News API | Currents API |
+| Version Control | Git, GitHub |
+
+## Project Structure
+
+```text
+DailyDigest/
+│
+├── backend/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── server.js
+│   └── package.json
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── services/
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   └── main.jsx
+│   └── package.json
+│
+├── package.json
+├── package-lock.json
+└── README.md
+```
 
 ## Installation and Setup
-Installation instructions will be added as development progresses.
 
-## Running the Application
-Execution instructions will be added after implementation.
+### 1. Clone the Repository
 
-## Screenshots and Demonstration
-Screenshots and demonstration links will be added after implementation.
+```bash
+git clone https://github.com/rishabhbyte6/DailyDigest.git
+cd DailyDigest
+```
 
-## AI Development Experience – Code0
+### 2. Install Dependencies
 
-During the development of DailyDigest, I used **Code0 (CodeZero AI IDE)** as an AI-assisted development tool to understand the project architecture, improve code quality, assist with API development, and debug issues.
+Install the root, backend, and frontend dependencies:
 
-Code0 helped me understand implementation approaches and identify possible improvements. I independently reviewed the suggested solutions, checked the application code, and tested the implemented functionality.
+```bash
+npm install
+npm install --prefix backend
+npm install --prefix frontend
+```
 
-### Development Activities Using Code0
+### 3. Configure Environment Variables
 
-#### 1. Backend Architecture Understanding
-- **Task:** Reviewed the existing Node.js and Express.js backend structure.
-- **How Code0 helped:** Assisted in understanding the server configuration, middleware, MongoDB connection, and API routing.
-- **Independent verification:** Inspected `server.js`, `config/db.js`, and the existing project folders.
-- **Outcome:** Improved understanding of the backend architecture.
+Create a `.env` file inside the `backend` folder:
 
-#### 2. Express.js API Development
-- **Task:** Created a Health Check API using Express.js.
-- **How Code0 helped:** Assisted in understanding GET routes, request-response handling, and JSON responses.
-- **Independent verification:** Tested `GET /api/health` in the browser.
-- **Outcome:** Successfully received HTTP 200 with the expected JSON response.
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+CURRENTS_API_KEY=your_currents_api_key
+GEMINI_API_KEY=your_gemini_api_key
+GOOGLE_CLIENT_ID=your_google_client_id
+JWT_SECRET=your_random_secret
+```
 
-#### 3. Backend Route Organization
-- **Task:** Organized API routes using Express Router.
-- **How Code0 helped:** Assisted in understanding modular routing and separating route logic from `server.js`.
-- **Independent verification:** Checked the route registration and tested the health endpoint after refactoring.
-- **Outcome:** Improved backend code organization and maintainability.
+Create another `.env` file inside the `frontend` folder:
 
-#### 4. API Debugging and Testing
-- **Task:** Verified backend server startup and API responses.
-- **How Code0 helped:** Assisted with understanding API errors and debugging approaches.
-- **Independent verification:** Checked the terminal output and tested both the home route and health endpoint.
-- **Outcome:** Confirmed that the backend routes were responding correctly.
+```env
+VITE_API_BASE_URL=http://localhost:5000
+VITE_GOOGLE_CLIENT_ID=your_google_client_id
+```
 
-### Learning and Experience
+Replace the placeholder values with your own credentials.
 
-Using Code0 helped me understand how AI-assisted development can improve productivity and support software development. However, I independently reviewed the generated suggestions, understood the implementation, and verified the application's functionality before accepting changes.
+**Important:** Never upload actual API keys, database credentials, JWT secrets, or `.env` files to GitHub.
 
-### Independent Verification
-All AI-generated suggestions will be reviewed, tested and independently verified before implementation.
+### 4. Start the Application
+
+From the root `DailyDigest` directory, run:
+
+```bash
+npm run dev
+```
+
+This starts the backend and frontend development servers together.
+
+Open the frontend in your browser:
+
+```text
+http://localhost:5173
+```
+
+Backend API:
+
+```text
+http://localhost:5000
+```
+
+Make sure MongoDB is accessible and the required API credentials are configured before starting the application.
+
+## External API Integrations
+
+- **Currents API:** Fetches news articles.
+- **Google Gemini API:** Generates AI-powered article summaries.
+- **Google Identity Services:** Provides Google Sign-In authentication.
+- **MongoDB:** Stores user information, bookmarks, and reading history.
+
+## Future Scope
+
+- Personalized news recommendations.
+- Advanced news filtering and sorting.
+- Additional news API integrations.
+- Improved AI-generated insights.
+- Dark mode and accessibility improvements.
+- Deployment and cloud hosting.
 
 ## Author
-Rishabh Vishwakarma
 
-## License
-To be decided.
+**Rishabh Vishwakarma**
+
+GitHub: https://github.com/rishabhbyte6
+
+---
+
+*DailyDigest – Stay Informed. Stay Ahead.*
