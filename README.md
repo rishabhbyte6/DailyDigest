@@ -1,22 +1,26 @@
 # DailyDigest – AI-Powered News Aggregation Platform
 
-DailyDigest is a full-stack, AI-powered news aggregation application that brings national and international news together in one place. It allows users to explore news across multiple categories, search for articles, generate AI-powered summaries, bookmark articles, and maintain their reading history.
+## 1. Project Overview
 
-The platform aims to make news consumption easier, faster, and more informative through artificial intelligence.
+DailyDigest is a full-stack, AI-powered news aggregation platform built to make staying informed easier and faster.
 
-## Key Features
+It brings national and international news together in one place, allowing users to explore different categories, search for articles, generate AI-powered summaries, save interesting articles, and keep track of their reading history.
 
-- **News Aggregation:** Access national and international news from multiple categories.
+The application combines news aggregation with artificial intelligence to provide a more convenient and informative news-reading experience.
+
+## 2. Key Features
+
+- **News Aggregation:** Fetches national and international news articles.
 - **Category-Based Browsing:** Explore Technology, Business, Sports, Science, Entertainment, Health, Politics, and General news.
-- **News Search:** Search for articles based on keywords.
+- **News Search:** Find articles using keywords.
 - **AI-Powered Summarization:** Generate concise article summaries using Google Gemini.
 - **Google Authentication:** Sign in using a Google account.
-- **User Sessions:** Maintain authenticated user sessions.
-- **Bookmarks:** Save articles and manage bookmarked content.
-- **Reading History:** Track previously opened articles, remove individual entries, or clear history.
-- **Navigation:** Navigate between application views using browser back and forward controls.
+- **User Sessions:** Maintain authenticated sessions.
+- **Bookmarks:** Save, view, and remove favourite articles.
+- **Reading History:** Track previously opened articles, remove individual entries, or clear the complete history.
+- **Browser Navigation:** Navigate between application views using browser back and forward controls.
 
-## Technology Stack
+## 3. Technology Stack
 
 | Component | Technology |
 |---|---|
@@ -26,10 +30,11 @@ The platform aims to make news consumption easier, faster, and more informative 
 | Database | MongoDB |
 | Authentication | Google Sign-In, JWT |
 | AI Integration | Google Gemini API |
-| News API | Currents API |
+| News Integration | Currents API |
 | Version Control | Git, GitHub |
+| AI Development Assistant | Code0 |
 
-## Project Structure
+## 4. Project Structure
 
 ```text
 DailyDigest/
@@ -53,23 +58,59 @@ DailyDigest/
 │   │   └── main.jsx
 │   └── package.json
 │
+├── screenshots/
+│   ├── 01-homepage.png
+│   ├── 02-ai-summary.png
+│   ├── 03-bookmarks.png
+│   └── 04-reading-history.png
+│
 ├── package.json
 ├── package-lock.json
 └── README.md
 ```
 
-## Installation and Setup
+## 5. Application Architecture
 
-### 1. Clone the Repository
+DailyDigest uses a client-server architecture based on the MERN stack.
+
+### How the Application Works
+
+1. **User Interface:** React displays news articles and application features.
+2. **Backend Processing:** Express receives requests from the frontend and handles application logic.
+3. **News Collection:** The backend fetches news articles from the Currents API.
+4. **AI Summarization:** Google Gemini generates summaries when users request them.
+5. **Data Storage:** MongoDB stores user information, bookmarks, and reading history.
+6. **Authentication:** Google Sign-In verifies users, while the backend manages authenticated sessions.
+
+### Architecture Diagram
+
+```mermaid
+flowchart TD
+    A[User] --> B[React Frontend]
+    B --> C[Express Backend]
+    C --> D[(MongoDB)]
+    C --> E[Currents API]
+    C --> F[Google Gemini API]
+    B --> G[Google Sign-In]
+    G --> C
+```
+
+In simple terms, React handles what users see, Express handles requests, MongoDB stores their data, and external services provide news and AI summaries.
+
+## 6. Installation and Setup
+
+Follow these steps to run DailyDigest locally.
+
+### Step 1: Clone the Repository
 
 ```bash
 git clone https://github.com/rishabhbyte6/DailyDigest.git
 cd DailyDigest
 ```
 
-### 2. Install Dependencies
+### Step 2: Install Dependencies
 
-Install the root, backend, and frontend dependencies:
+Install dependencies in the root, backend, and frontend directories.
 
 ```bash
 npm install
@@ -77,9 +118,9 @@ npm install --prefix backend
 npm install --prefix frontend
 ```
 
-### 3. Configure Environment Variables
+### Step 3: Configure Environment Variables
 
-Create a `.env` file inside the `backend` folder:
+Create a `.env` file inside the `backend` directory.
 
 ```env
 PORT=5000
@@ -90,7 +131,7 @@ GOOGLE_CLIENT_ID=your_google_client_id
 JWT_SECRET=your_random_secret
 ```
 
-Create another `.env` file inside the `frontend` folder:
+Create another `.env` file inside the `frontend` directory.
 
 ```env
 VITE_API_BASE_URL=http://localhost:5000
@@ -101,17 +142,17 @@ Replace the placeholder values with your own credentials.
 
 **Important:** Never upload actual API keys, database credentials, JWT secrets, or `.env` files to GitHub.
 
-### 4. Start the Application
+### Step 4: Start the Application
 
-From the root `DailyDigest` directory, run:
+From the root project directory, run:
 
 ```bash
 npm run dev
 ```
 
-This starts the backend and frontend development servers together.
+This starts the frontend and backend development servers together.
 
-Open the frontend in your browser:
+Open the application in your browser:
 
 ```text
 http://localhost:5173
@@ -123,16 +164,87 @@ Backend API:
 http://localhost:5000
 ```
 
-Make sure MongoDB is accessible and the required API credentials are configured before starting the application.
+Make sure MongoDB is accessible and all required environment variables are configured.
 
-## External API Integrations
+## 7. Application Screenshots
 
-- **Currents API:** Fetches news articles.
-- **Google Gemini API:** Generates AI-powered article summaries.
-- **Google Identity Services:** Provides Google Sign-In authentication.
-- **MongoDB:** Stores user information, bookmarks, and reading history.
+### Homepage
 
-## Future Scope
+The homepage displays the latest news articles with category-based browsing and search functionality.
+
+![DailyDigest Homepage](screenshots/01-homepage.png)
+
+### AI-Powered Article Summary
+
+Users can generate concise summaries of articles using Google Gemini.
+
+![AI Summary](screenshots/02-ai-summary.png)
+
+### Saved Articles
+
+Users can bookmark articles and access them later.
+
+![Saved Articles](screenshots/03-bookmarks.png)
+
+### Reading History
+
+Users can view their previously opened articles and manage their reading history.
+
+![Reading History](screenshots/04-reading-history.png)
+
+## 8. Testing and Verification
+
+The main application features were manually tested to verify their functionality.
+
+| Feature | Test Performed | Result |
+|---|---|---|
+| News Feed | Fetching and displaying news articles | Passed |
+| Categories | Switching between news categories | Passed |
+| Search | Searching for news articles | Passed |
+| AI Summaries | Generating article summaries | Passed |
+| Google Authentication | Login, session verification, and logout | Passed |
+| Bookmarks | Saving, viewing, and removing articles | Passed |
+| Reading History | Adding, viewing, removing, and clearing history | Passed |
+| Navigation | Testing browser back and forward navigation | Passed |
+
+### Validation and Error Handling
+
+- Authentication is required to access personal bookmarks and reading history.
+- Invalid or incomplete article data is rejected by the backend.
+- Duplicate bookmarks are handled appropriately.
+- Invalid article URLs are rejected.
+- API errors are handled to reduce unexpected application failures.
+
+## 9. Known Limitations
+
+- News availability depends on the Currents API and its usage limits.
+- AI summaries depend on Google Gemini API availability and usage limits.
+- Google Sign-In requires valid OAuth client configuration.
+- The application currently runs locally and requires the backend, frontend, and database to be configured.
+- News content and article availability depend on external providers.
+
+## 10. AI-Assisted Development Experience – Code0
+
+Code0 was used as an AI development assistant during the development of DailyDigest.
+
+It helped with understanding the application structure, working with backend components, and troubleshooting development issues.
+
+### Development Activities
+
+The following activities describe the areas where Code0 assistance was used:
+
+| Development Activity | How Code0 Helped | Independent Verification |
+|---|---|---|
+| Understanding Backend Architecture | Assisted in understanding the Express backend structure and request flow. | Reviewed the project folders and backend files. |
+| Health Check API | Assisted with developing the backend health-check functionality. | Ran the endpoint and checked its response. |
+| Backend Route Organization | Assisted in understanding and organizing Express routes. | Reviewed route files and API connections. |
+| API Debugging and Testing | Assisted in identifying and troubleshooting backend API issues. | Tested API responses and verified application behaviour. |
+
+Code0 was used as a development assistant rather than a replacement for understanding or testing the application. The generated suggestions were reviewed and the relevant functionality was tested during development.
+
+## 11. Future Scope
+
+Some improvements that could be added in future versions include:
 
 - Personalized news recommendations.
 - Advanced news filtering and sorting.
@@ -141,21 +253,7 @@ Make sure MongoDB is accessible and the required API credentials are configured 
 - Dark mode and accessibility improvements.
 - Deployment and cloud hosting.
 
-## Application Screenshots
-
-### Homepage
-![DailyDigest Homepage](screenshots/01-homepage.png)
-
-### AI-Powered Article Summary
-![AI Summary](screenshots/02-ai-summary.png)
-
-### Saved Articles
-![Saved Articles](screenshots/03-bookmarks.png)
-
-### Reading History
-![Reading History](screenshots/04-reading-history.png)
-
-## Author
+## 12. Author
 
 **Rishabh Vishwakarma**
 
